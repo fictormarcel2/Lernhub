@@ -1,0 +1,138 @@
+/* ===== Grundlayout ===== */
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: inherit;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+/* ===== Erfolg / Fehlermeldung ===== */
+.admin-message {
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.admin-message.success {
+    background-color: #e6f4ea;
+    color: #1e7e34;
+    border: 1px solid #b7dfc2;
+}
+
+.admin-message.error {
+    background-color: #fdecea;
+    color: #b00020;
+    border: 1px solid #f5c2c7;
+}
+
+/* ===== Formular ===== */
+.admin-form {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-big);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.admin-form input,
+.admin-form select {
+    padding: 12px 14px;
+    border: 1px solid var(--borders);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.admin-form button {
+    grid-column: 1 / -1;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background-color: var(--accent-color-prim);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.admin-form button:hover {
+    background-color: var(--hover);
+}
+
+/* ===== Tabelle ===== */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-big);
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.admin-table th {
+    background-color: #f3f4f6;
+    font-size: 14px;
+}
+
+.admin-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.admin-table tr:hover {
+    background-color: #f1f5ff;
+}
+
+/* ===== Löschen-Button ===== */
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background-color: #b02a37;
+}
+
+/* ===== Logout ===== */
+.admin-logout {
+    display: inline-block;
+    margin-top: 30px;
+    text-decoration: none;
+    color: var(--accent-color-prim);
+}
+
+
+.admin-logout:hover {
+    text-decoration: underline;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 700px) {
+    .admin-table th,
+    .admin-table td {
+        font-size: 13px;
+        padding: 10px;
+    }
+}

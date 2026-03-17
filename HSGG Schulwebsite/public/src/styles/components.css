@@ -1,0 +1,726 @@
+nav {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+nav a{
+    color: var(--text-color-prim);
+    padding-inline: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-radius: 5px;
+    transition: color 0.2s;
+    z-index: 1;
+
+}
+.nav-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--text-color-sec);
+    cursor: pointer;
+}
+nav a:hover:not(.reverse){
+    color:var(--accent-color-prim);
+}
+.blue-button{
+    background: var(--accent-color-prim);
+    border-radius: 6px;
+    padding: 0.35rem 2rem 0.35rem 2rem;
+    color:var(--background);
+    transition: background 0.2s;
+}
+.blue-button:hover{
+    background: var(--hover);
+}
+
+.search-wrapper {
+    /* Wichtig: Basis für absolute Positionierung des Dropdowns */
+    position: relative;
+    max-width: 250px;
+    z-index: 999; /* Stellt sicher, dass das Dropdown über anderen Elementen liegt */
+}
+
+.card.is-highlighted,
+.topic-card.is-highlighted {
+    /* Ein deutlich sichtbarer Rand */
+    border: 3px solid var(--accent-color-prim, #007bff);
+
+    /* Etwas stärkerer Schatten */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 10px var(--accent-color-prim, #007bff);
+    z-index: 100;
+    position: relative;
+
+    transform: scale(1.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.search-results-dropdown {
+    position: absolute;
+    top: 100%; /* Beginnt direkt unter dem Suchfeld */
+    left: 0;
+    width: 100%;
+    max-height: 400px; /* Maximale Höhe */
+    overflow-y: auto; /* Scrollen, falls zu viele Ergebnisse */
+
+    background: var(--background);
+    border: 1px solid var(--borders);
+    border-radius: 6px;
+    box-shadow: var(--shadow-big);
+    padding: 10px;
+    margin-top: 5px; /* Kleiner Abstand zum Suchfeld */
+}
+
+/* Style für Statusmeldungen */
+.search-status {
+    margin: 0 0 10px 0;
+    font-size: 0.8rem;
+    color: var(--text-color-sec);
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--borders);
+}
+
+/* Style für die Ergebnisliste */
+.search-results-dropdown ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.search-results-dropdown li {
+    padding: 5px 0;
+    border-bottom: 1px dotted var(--borders);
+}
+
+.search-results-dropdown li:last-child {
+    border-bottom: none;
+}
+
+.search-results-dropdown a {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-color-prim); /* Hauptlinkfarbe */
+    text-decoration: none;
+    padding: 2px 0;
+}
+
+.search-results-dropdown a:hover {
+    color: var(--accent-color-prim);
+}
+
+.search-results-dropdown .result-type {
+    font-weight: normal;
+    color: var(--accent-color-prim);
+    margin-right: 5px;
+}
+
+.search-results-dropdown small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-color-sec);
+    margin-top: -2px;
+}
+
+.search-label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.5em;
+    stroke: var(--text-color-sec);
+    pointer-events: auto;
+    cursor: pointer;
+    height: 1em; /* passt sich der Textgröße an */
+    width: 1em;
+    z-index: 3;
+
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.5em 0.5em 0.5em 2em;
+    border: 1px solid var(--borders);
+    border-radius: 6px;
+    background: var(--background);
+    box-shadow: var(--shadow-small);
+    transition: all 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    transform: scale(1.05);
+}
+.search-label:has(.search-input:focus) {
+    transform: scale(1.05);
+
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    text-decoration: none;
+    color: inherit;
+}
+.logo span{
+    font-weight: 500;
+    font-size: 25px;
+}
+
+header img{
+    max-height: 60px;
+    height:100%;
+    width: auto;
+}
+.header-grid{
+    display: grid;
+    grid-template-columns: repeat(2, auto); /* zwei Spalten für die Elemente */
+    justify-content: space-between;         /* verteilt die Elemente an die Ränder */
+    align-items: center;                     /* vertikal zentrieren */
+    width: 100%;
+    padding: 0 1rem;
+    gap:2em;
+    overflow: visible !important;
+}
+.footer-top {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5em;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 2px solid var(--footer-text);
+    padding-top: 1rem;
+
+}
+footer p{
+    color: var(--footer-text);
+}
+footer h4{
+    font-size: 18px;
+    margin-bottom: 0.5em;
+}
+footer a{
+    color: var(--footer-text);
+    font-size: 16px;
+    display: block;
+    margin-bottom: 0.2em;
+}
+.div-grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 1em;
+    padding: 3em;
+    background-color: var(--background);
+}
+.news-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-gap: 1em;
+
+}
+.news-container{
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow-small);
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+    padding:0;
+    transition: background 0.3s;
+    max-height: 350px;
+}
+.news-container image{
+    width: 200%;
+    height: 100%;
+    object-fit: cover;
+}
+.invisible-button{
+    background: none;
+    border: none;
+}
+.news-container:hover{
+    background: var(--background);
+}
+footer .container{
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-inline:  clamp(1rem, 5vw, 10rem);
+}
+#footer{
+    background-color: var(--hover);
+    color: var(--footer-text);
+    padding: 4rem 1rem;
+}
+#footer_small{
+    padding: 6rem 1rem 1rem 1rem;
+}
+#footer_small .footer-bottom{
+    border: none;
+}
+#footer_small a{
+    color: var(--text-color-sec);
+}
+#footer_small .container{
+    justify-content: center;
+    align-content: center;
+}
+#footer_small a{
+    font-size: 12px;
+    display: inline-flex;
+    margin: 0 0.75rem;
+    position: relative;
+    padding: 0 0.75rem;
+}
+#footer_small p{
+    font-size: 12px;
+    color: var(--text-color-sec);
+}
+#footer_small a:not(:last-of-type)::after {
+    content: "|";
+    position: absolute;
+    right: -10px; /* Abstand anpassen */
+    color: #aaa;  /* Trennstrichfarbe */
+}
+.news-card {
+    max-width: 450px;
+    max-height: 450px;
+}
+.faechercard{
+    max-width: 450px;
+}
+.card.faechercard a{
+    text-decoration: none;
+    color: var(--accent-color-prim);
+    font-size: 14px;
+    transition: 0.3s;
+}
+.faechercard .image-wrapper {
+    position: relative;
+}
+/* --- Neue Action Buttons (Version: Immer weißer Hintergrund) --- */
+
+.card-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%; /* Kreisrund */
+
+    /* BASIS-DESIGN: Weißer Hintergrund, Blauer Rand, Blaues Icon */
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--accent-color-prim);
+    color: var(--accent-color-prim);
+
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* HOVER: Hintergrund bleibt weiß! Nur Bewegung und Schatten. */
+.card-action-btn:hover {
+    /* background-color: var(--accent-color-prim);  <-- DIESE ZEILE WURDE ENTFERNT */
+    /* color: white;                                <-- DIESE ZEILE WURDE ENTFERNT */
+    transform: translateY(-2px) scale(1.05); /* Leicht vergrößern */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* AKTIV (Favorisiert): Hintergrund BLEIBT weiß.
+   Das Icon füllt sich automatisch, weil das PHP von 'fa-regular' zu 'fa-solid' wechselt.
+   Die Farbe bleibt blau. */
+.card-action-btn.active {
+    /* Keine Farbänderungen nötig, da Basis-Stil schon passt. */
+    /* Wir können aber einen kleinen "Pop"-Effekt hinzufügen */
+    animation: heartPop 0.3s ease-out;
+}
+
+/* Klick-Effekt */
+.card-action-btn:active {
+    transform: scale(0.9);
+}
+
+/* Kleine Animation wenn man favorisiert */
+@keyframes heartPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+.faechercard .card-content{
+    padding: 2rem 2rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.faechercard .card-footer{
+    justify-content: center;
+}
+.arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-color-prim);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.arrow-link:hover {
+    color: var(--hover);
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.arrow-link:hover .arrow {
+    transform: translateX(8px);
+}
+.card{
+    width: 100%;
+    border: var(--borders);
+    background-color: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-big);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+.card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transform: translateY(-5px);
+}
+.card a{
+    text-decoration: none;
+    color: var(--accent-color-prim);
+    font-size: inherit;
+    transition: 0.3s;
+}
+.card a:hover{
+    color: var(--hover);
+}
+.card img{
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+.news-card img{
+    height: 120px;
+}
+.faechercard img{
+    height: 200px;
+}
+.card-content {
+    padding: 1.25rem 1.5rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+.card-main{
+    padding-bottom:0.5rem;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.5rem;
+    padding-inline:  1rem;
+    margin-top: auto;
+    color: var(--text-color-sec);
+}
+.card-footer label{
+    font-size: 0.8rem;
+}
+.card h2+p{
+    margin:0;
+    padding: 0;
+    font-size: 14px;
+}
+.card p{
+    font-size: 0.7rem;
+}
+.progress{
+    width: 100%;
+    padding: 0.5rem 0 1rem 0;
+}
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.progress-bar {
+    background-color: var(--background);
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    background-color: var(--accent-color-prim);
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+.accent{
+    color: var(--accent-color-prim);
+}
+.grid-flex {
+    display: grid;
+    grid-template-columns:1fr 1fr 1fr;
+    /*flex-wrap: wrap;*/
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        font-size: 1.3rem;
+        color: var(--text-color-sec);
+        background: none;
+        border: none;
+        cursor: pointer;
+        line-height: 1;
+        z-index: 1000;
+    }
+
+
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 1em;
+        position: fixed;
+        top: 70px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-20px);
+        padding: 0.5em 1em;
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        z-index: 998;
+        background-color: var(--background);
+        border-radius: 12px;
+    }
+
+    .nav-links.active {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .nav-links a {
+        padding: 0.5em 1em;
+        text-align: center;
+    }
+
+
+    .search-input {
+        width: 0;
+        padding: 0.25em 0.5em 0.25em 2em;
+        font-size: 0.9rem;
+        opacity: 0;
+        transition: width 0.3s ease, opacity 0.3s ease, transform 0.2s;
+    }
+
+    .search-input.active {
+        width: 150px;
+        opacity: 1;
+    }
+    .search-wrapper.active .search-icon {
+        left: 1.75em;
+    }
+
+    .search-results-dropdown {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        top: 55px;
+        left: 0;
+        width: 100vw;
+        max-width: none;
+        transform: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        border-radius: 0;
+        padding: 10px 1rem;
+
+    }
+
+    .search-wrapper.active .search-results-dropdown {
+        display: block;
+    }
+
+    .search-wrapper.active .search-icon {
+        left: 1.75em;
+    }
+
+
+    .search-input {
+        width: 0;
+        padding: 0.25em 0.5em 0.25em 2em;
+        font-size: 0.9rem;
+        opacity: 0;
+        transition: width 0.3s ease, opacity 0.3s ease, transform 0.2s;
+    }
+
+    .search-input.active {
+        width: 150px;
+        opacity: 1;
+    }
+
+    .search-wrapper.active .search-icon {
+        left: 1.75em;
+    }
+
+
+    .search-wrapper {
+        display: flex;
+        align-items: center;
+        position: relative;
+        max-width: none;
+        width: auto;
+    }
+
+    .search-input {
+        width: 0;
+        padding: 0.25em 0.5em 0.25em 2em;
+        font-size: 0.9rem;
+        border-radius: 6px;
+        border: 1px solid var(--borders);
+        background: var(--background);
+        box-shadow: var(--shadow-small);
+        opacity: 0;
+        transition: width 0.3s ease, opacity 0.3s ease, transform 0.2s;
+    }
+
+    .search-input.active {
+        width: 150px;
+        opacity: 1;
+        display: inline-block;
+    }
+
+    .search-label {
+        display: flex;
+        align-items: center;
+    }
+
+    .search-icon {
+        position: relative;
+        left: 2em;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        pointer-events: auto;
+        stroke: var(--text-color-sec);
+        z-index: 3;
+        transition: left 0.3s ease;
+    }
+
+    .search-input.active + .search-icon,
+    .search-wrapper.active .search-icon {
+        left: 1.75em;
+    }
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .footer-top div {
+        margin-bottom: 1rem;
+    }
+
+    footer h4 {
+        font-size: 18px;
+    }
+
+    footer a {
+        font-size: 14px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        padding-top: 0.5rem;
+        font-size: 12px;
+    }
+
+    footer p {
+        font-size: 12px;
+    }
+    #footer_small a{
+        margin: 0 0.5rem;
+        padding: 0 0.5rem;
+    }
+}
+
+.delete-button{
+    background-color: darkred;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.delete-button:hover {
+
+}
+/* Am Ende der Datei components.css einfügen */
+
+@media (max-width: 768px) {
+
+    /* 1. Mehr Platz schaffen: Verringert den Abstand zum Rand auf Handys */
+    .div-grid {
+        padding: 1rem; /* Statt 3em (ca. 48px) nur noch ca. 16px */
+    }
+
+    /* 2. Karten stapeln: Zwingt das Grid auf genau eine Spalte */
+    /* Dies überschreibt das "minmax(300px...)" Verhalten */
+    .news-grid {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+}

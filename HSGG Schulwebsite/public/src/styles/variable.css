@@ -1,0 +1,13 @@
+:root{
+    --text-color-prim: #333333;
+    --text-color-sec: #666666;
+    --accent-color-prim: #2E4A7D;
+    --background: #E9ECEE;
+    --borders: #ccc;
+    --shadow-small: 0 4px 8px rgba(0,0,0,0.1);
+    --shadow-big: 0 4px 8px rgba(0,0,0,0.1);
+    --hover: #253c63;
+    --footer-color: #1a4e7a;
+    --footer-text: #e6e6e6;
+
+}

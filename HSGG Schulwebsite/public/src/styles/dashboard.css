@@ -1,0 +1,351 @@
+.dashboard-grid-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+    align-items: start;
+}
+
+.column-left,
+.column-right {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.horizontal {
+    display: flex;
+    gap: 25px;
+    width: 100%;
+}
+
+.card,
+.big-card {
+    background: white;
+    padding: 1.7rem 2rem;
+    border-radius: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.horizontal .big-card {
+    flex: 1;
+    min-height: 120px;
+}
+
+.aufgabe-box {
+    padding: 1rem;
+    border-radius: 12px;
+    background: #f7f9fc;
+    margin-bottom: 12px;
+    border: 1px solid #e6eaf0;
+}
+
+.aufgabe-box:last-child {
+    margin-bottom: 0;
+}
+
+.fach-tabs {
+    display: flex;
+    background: #f2f4f7;
+    padding: 6px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.fach-tab {
+    flex: 1;
+    padding: 10px 0;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.fach-tab.active {
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.fach-grid {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.fach-box {
+    background: #f9fbfd;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.fach-box h4 {
+    margin-bottom: 8px;
+    color: #4a5568;
+}
+
+.column-right > a {
+    display: block;
+    text-align: center;
+    padding: 15px;
+    color: #555;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.column-right > a:hover {
+    color: #000;
+}
+
+.fav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fav-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background 0.2s, padding-left 0.2s;
+    border-radius: 8px;
+    color: #333;
+    text-decoration: none; /* Falls es ein <a> Tag ist */
+}
+
+.fav-item:last-child {
+    border-bottom: none;
+}
+
+.fav-item:hover {
+    background: #f8f9fa;
+    padding-left: 15px; /* Kleiner Animationseffekt nach rechts */
+    color: #007bff;
+}
+
+.fav-arrow {
+    color: #ccc;
+    font-size: 0.9em;
+}
+
+.fav-item:hover .fav-arrow {
+    color: #007bff;
+}
+
+/* Erfolge (Achievements) */
+.achievement-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.achievement-row:last-child {
+    border-bottom: none;
+}
+
+.achievement-row.locked {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.achievement-icon {
+    font-size: 1.8rem;
+    width: 40px;
+    text-align: center;
+}
+
+.achievement-info strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.status-badge.success {
+    background: #e6fffa;
+    color: #047857;
+}
+
+.status-badge.locked {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.sidebar-actions {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.sidebar-btn {
+    text-align: center;
+    display: block;
+    color: white !important; /* Erzwingt weiße Schrift bei deinen .mini-btn Klassen */
+}
+
+/* Meta-Daten in Aufgaben Liste */
+.task-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.task-date {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #999;
+}
+.erfolge-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.erfolg-badge {
+    background: #fff;
+    border: 2px solid #ffd700; /* Goldener Rand */
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    width: 100px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    cursor: help; /* Zeigt Beschreibung beim Hover */
+}
+
+.erfolg-badge:hover {
+    transform: scale(1.05);
+}
+
+.erfolg-badge .icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.erfolg-badge .titel {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #333;
+    line-height: 1.2;
+}
+
+/* =========================================
+   MODAL STYLES
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Halbtransparenter Hintergrund */
+    z-index: 1000;
+    display: flex; /* Wird via JS auf flex gesetzt */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(3px); /* Schicker Unschärfe-Effekt */
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+.modal-select {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 15px 0 25px 0;
+    background: #f9f9f9;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .dashboard-grid-wrapper {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .column-left,
+    .column-right {
+        width: 100%;
+    }
+
+    .horizontal {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .horizontal .big-card {
+        min-height: auto;
+    }
+
+    .fach-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .mini-btn4,
+    .mini-btn3,
+    .mini-btn2 {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+        box-sizing: border-box; /* Wichtig für Padding */
+    }
+
+    .fach-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+        justify-content: flex-start;
+    }
+
+    .fach-tab {
+        flex: 0 0 auto; /* Verhindert Schrumpfen */
+        padding: 10px 15px;
+        min-width: 100px;
+    }
+}

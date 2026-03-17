@@ -1,0 +1,384 @@
+/* =========================================
+   1. GRUNDLAYOUT & CONTAINER (Wiederhergestellt)
+   ========================================= */
+
+body {
+    background-color: #f4f6f8; /* Heller Hintergrund für die Seite */
+    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.form-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: #1a202c;
+    margin-bottom: 30px;
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+/* Zurück Link */
+a.back {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #f1f5f9;
+    color: #64748b; /* var(--text-color-sec) fallback */
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+}
+
+a.back:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+
+/* =========================================
+   2. BESTEHENDES QUIZ LAYOUT
+   ========================================= */
+
+.stats-bar {
+    display: flex;
+    gap: 2rem;
+    background: #f8f9fa; /* var(--background) fallback */
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e9ecef; /* var(--borders) fallback */
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: #007bff; /* var(--accent-color-prim) fallback */
+}
+
+.quiz-list {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.quiz-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-item:hover {
+    border-color: #cbd5e0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.quiz-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.quiz-item-number {
+    font-weight: 700;
+    color: #4a5568;
+    font-size: 1.1rem;
+}
+
+.quiz-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.punkte-badge {
+    background: #e2e8f0;
+    color: #475569;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 5px;
+    white-space: nowrap;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 1.5rem;
+}
+
+.quiz-item .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.quiz-item .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.quiz-item .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2d3748;
+    font-size: 15px;
+}
+
+.quiz-item input[type="text"],
+.quiz-item input[type="number"],
+.quiz-item textarea,
+.quiz-item select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    color: #1a202c;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.quiz-item input[type="text"]:focus,
+.quiz-item input[type="number"]:focus,
+.quiz-item textarea:focus,
+.quiz-item select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.quiz-item textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.hint-text {
+    font-size: 13px;
+    color: #718096;
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   3. NEUES BUTTON DESIGN (Vereinheitlicht)
+   ========================================= */
+
+button,
+.save-button,
+.mini-btn3,
+.mini-btn4,
+.delete-btn,
+.add-question-btn,
+.add-opt-btn,     /* Auch den neuen Add Button hier inkludieren */
+.remove-opt-btn { /* Auch den Delete Button hier inkludieren */
+    font-family: inherit;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+button:not(:disabled):hover,
+.save-button:hover,
+.mini-btn3:hover,
+.mini-btn4:hover,
+.delete-btn:hover,
+.add-question-btn:hover,
+.add-opt-btn:hover,
+.remove-opt-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Haupt-Aktion (Speichern) */
+.save-button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+}
+.save-button:hover { background-color: #0069d9; }
+
+/* Löschen Button (Rot) */
+.delete-btn {
+    background-color: #fff0f0;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+.delete-btn:hover { background-color: #dc3545; color: white; }
+
+/* KI Button Klein */
+.mini-btn3 {
+    background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+    color: white;
+    padding: 6px 12px;
+    font-size: 13px;
+    box-shadow: 0 2px 4px rgba(118, 75, 162, 0.3);
+}
+
+/* KI Button Groß */
+.mini-btn4 {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 10px 20px;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(37, 117, 252, 0.3);
+}
+
+/* "Neue Frage" Button */
+.add-question-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 2px dashed #cbd5e0;
+    color: #64748b;
+    font-size: 16px;
+    margin-top: 1rem;
+}
+.add-question-btn:hover {
+    border-color: #007bff;
+    color: #007bff;
+    background-color: #fff;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.cancel-link {
+    color: #718096;
+    text-decoration: none;
+    font-weight: 500;
+}
+.cancel-link:hover { color: #2d3748; text-decoration: underline; }
+
+
+/* =========================================
+   4. MC-EDITOR / COMBOBOXEN (NEU)
+   ========================================= */
+
+.mc-editor-container {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.mc-editor-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* Das Textfeld für die Antwortmöglichkeit */
+.mc-editor-row input[type="text"] {
+    flex: 1;
+    margin-bottom: 0;
+    border: 1px solid #ced4da;
+    background: white;
+}
+
+/* Die Checkbox zum Markieren der richtigen Antwort */
+.mc-editor-row input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: #28a745;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Kleiner Button zum Entfernen einer Zeile */
+.remove-opt-btn {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    font-size: 16px;
+}
+.remove-opt-btn:hover { background: #ffcdd2; }
+
+/* Button zum Hinzufügen neuer Optionen */
+.add-opt-btn {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+    padding: 8px 16px;
+    font-size: 14px;
+    margin-top: 10px;
+}
+.add-opt-btn:hover { background: #c8e6c9; }
+
+
+/* Mobile Anpassungen */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 20px;
+        margin: 20px 10px;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .quiz-item-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .quiz-item-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

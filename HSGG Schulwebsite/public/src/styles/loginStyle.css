@@ -1,0 +1,319 @@
+body {
+    min-height: 100vh;
+}
+.container1{
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    gap: 10px;
+
+}
+
+.Border{   /*neu*/
+    padding: 40px;
+    background-color: rgb(255, 255, 255);
+    border: var(--borders);
+    border-radius: 14px;
+    box-shadow: var(--shadow-big);
+}
+
+.text-container {
+    font-size: xx-large;
+}
+
+
+.login-container {
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+
+}
+/*register-link*/
+
+
+.register-link a{
+    text-decoration: none;
+    color: var(--accent-color-prim);
+    padding-left: 55px;
+}
+
+.register-link a:hover {
+    color: var(--hover);
+    text-decoration-line: none;
+
+}
+
+
+/*login box*/
+.L-box{
+    text-align: left;
+
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 10px 10px 10px;
+    width: 425px;
+    height: 350px;
+}
+
+.input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 30px 0;
+}
+.input-box input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    color: var(--text-color-prim);
+    background-color: #f8f9fa;
+    border: 1px solid var(--borders);
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+
+.input-box i{
+    position: absolute;
+    right: 20px ;
+    top: 15px;
+    transform: translate(-2px);
+}
+
+.input-box input::placeholder{
+    font-size: 14px;
+}
+
+.input-box label{
+    position: absolute;
+    top:-16px;
+    left: 5px;
+    font-size: 12px;
+}
+
+.L-box .remember-forget{
+    display: flex;
+    justify-content: space-between;
+    font-size: 1px;
+    margin: -15px 0 15px;
+}
+
+.remember-forget a {
+    color: var(--accent-color-prim);
+}
+
+.L-box .remember-forget a:hover {
+    color: var(--hover);
+    text-decoration-line: underline;
+}
+
+.L-box .btn {
+    width: 100%;
+    height: 45px;
+    border: none;
+    outline: none;
+    color: white;
+    background-color: var(--accent-color-prim);
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer; /* → Handzeiger */
+    transition: 0.15s ease-in-out;
+}
+
+/* LED Effekt beim Drücken */
+.L-box .btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 20px var(--accent-color-prim);
+    background-color: rgba(0, 120, 255, 1); /* etwas heller für LED Look */
+}
+
+/* Error */
+.login-error {
+    background-color: #fdecea;
+    color: #b00020;
+    border: 1px solid #f5c2c7;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* Passwortfeld Icons korrekt positionieren */
+
+.password-box {
+    position: relative;
+}
+
+/* Schloss-Icon */
+.password-box .lock-icon {
+    position: absolute;
+    right: 45px;   /* links vom Auge */
+    top: 15px;
+    color: #273959;
+}
+
+/* Augen-Icon */
+.password-box .toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    cursor: pointer;
+    color: #273959;
+}
+
+.password-box .toggle-password:hover {
+    color: var(--hover);
+}
+
+
+
+
+/*back*/
+.back a {
+    text-decoration: none;
+    color: var(--text-color-prim);
+    padding: 7px 0;
+
+}
+
+.back  a:hover {
+
+    color: var(--hover);
+
+}
+
+
+
+
+/* 📱 Mobile Design – bis 600px */
+@media (max-width: 600px) {
+
+    .container1 {
+        padding: 120px 10px;
+        gap: 20px;
+    }
+
+    .text-container {
+        font-size: x-large;
+    }
+
+    .L-box {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        padding: 20px;
+        gap: 25px;
+    }
+
+
+    .input-box {
+        margin: 15px 0;
+    }
+
+    .input-box input {
+        height: 40px;
+        font-size: 14px;
+        padding-left: 20px;
+    }
+
+    .L-box .btn {
+        height: 40px;
+        font-size: 15px;
+
+    }
+
+    .register-link {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .register-link a {
+        font-size: 18px;
+        padding: 8px 0;
+        border-radius: 10px;
+    }
+
+    .back a {
+        font-size: 14px;
+        margin-top: 10px;
+        display: inline-block;
+
+    }
+    .breadcrumb {
+        margin: 100px 0 0 10px;   /* genug Abstand unter Header */
+        padding: 0;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .breadcrumb span {
+        font-size: 14px;
+    }
+}
+
+/* 📲 Extra small screens – bis 430px */
+@media (max-width: 430px) {
+
+    .container1 {
+        padding: 80px 10px;
+        gap: 15px;
+    }
+
+
+
+    .L-box {
+        width: 100%;
+        max-width: 310px;
+        padding: 15px;
+        gap: 20px;
+    }
+
+
+    .input-box input {
+        height: 38px;
+        font-size: 13px;
+        padding-left: 18px;
+    }
+
+    .L-box .btn {
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .register-link a {
+        font-size: 16px;
+        padding: 10px 0;
+    }
+
+    .back a {
+        font-size: 13px;
+    }
+    @media (max-width: 430px) {
+
+        .breadcrumb {
+            margin: 90px 0 0 10px;
+            font-size: 11px;
+            gap: 4px;
+        }
+
+        .breadcrumb span {
+            font-size: 12px;
+        }
+    }
+
+}

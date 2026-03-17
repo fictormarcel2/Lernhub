@@ -1,0 +1,159 @@
+
+
+.container {
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 300px 20px;
+    gap: 30px;
+
+}
+
+
+
+
+.text-container {
+
+    font-size: xx-large;
+}
+.text-container h3 {
+    font-size: x-large;
+
+}
+.text-container p{
+    font-size: large;
+
+}
+
+.register-container {
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+
+}
+/*register-link*/
+
+.register-link {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+}
+.register-link a {
+    text-decoration: none;
+    color: rgba(0, 0, 0, 0.99);
+    font-size: 20px;
+    padding: 5px 0;
+    background-color: #f3f5f9;
+}
+
+.register-link a:focus,
+.register-link a:active {
+    outline: none;
+    border: solid rgba(0, 0, 0, 0.24) 1px;
+    border-radius: 15px;
+    background-color: #fdfdfd;
+    box-shadow: none;
+}
+.register-link a:hover {
+    background-color: #dce3f1;
+    transition: background-color 0.2s ease;
+    border-radius: 15px;
+
+}
+
+
+/*register box*/
+.R-box{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    border: solid rgba(0, 0, 0, 0.38) 1px;
+    padding: 10px 10px 10px;
+    border-radius: 10px;
+    width: 425px;
+    height: 470px;
+    background-color: #ffffff;
+}
+.text-register {
+    text-align: left;
+    padding-left: 10px;
+}
+
+
+.text-register h3{
+    font-size: 20px;
+}
+
+.text-register p{
+    font-size: 15px;
+
+}
+
+
+.input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 20px 0;
+}
+.input-box input {
+    border-radius: 30px;
+    border: solid rgba(0, 0, 0, 0.34) 1px;
+    width: 100%;
+    height: 45px;
+    padding-left: 30px;
+
+
+
+}
+.input-box input::placeholder{
+    padding: 30px;
+    font-size: 14px;
+
+
+}
+.input-box label{
+    position: absolute;
+    top:-16px;
+    left: 5px;
+    font-size: 12px;
+}
+
+
+.R-box .btn {
+    width: 100%;
+    height: 45px;
+    border: none;
+    outline: none;
+    color: white;
+    background-color: #253c62;
+    border-radius: 40px;
+    font-weight: 600;
+}
+
+
+/*back*/
+.back a {
+    text-decoration: none;
+    color: rgba(0, 0, 0, 0.99);
+    padding: 7px 0;
+
+}
+
+.back  a:hover {
+    background-color: rgba(131, 163, 230, 0.32);
+    border: solid rgb(243, 245, 249) 1px;
+    padding: 9px;
+    border-radius: 5px;
+    outline:none ;
+
+}

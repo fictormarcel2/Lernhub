@@ -1,0 +1,153 @@
+
+.container-flex > div:first-child {
+    background-color: var(--accent-color-prim);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--footer-text);
+    font-size: 1.5rem;
+    height: 40vh;
+}
+
+.container-flex{
+    width: 100%;
+    padding-top:70px;
+}
+.H1{
+    color: var(--footer-text);
+}
+.P{
+    color: var(--footer-text);
+}
+.mein-button {
+    background-color: #3f558e;
+    color: var(--background);
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.mein-button:hover {
+    background-color: var(--hover);
+}
+
+.box {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+}
+
+.flex-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.text-box {
+    text-align: center;
+    color: black;
+    margin: 18px;
+}
+body.home main {
+    padding-top: 0;
+}
+
+/* Ergänzung für die neuen Buttons und Features */
+
+/* Sekundärer Button (Login/Dashboard) */
+.mein-button-sec {
+    background-color: transparent;
+    color: var(--footer-text);
+    padding: 13px 20px;
+    border: 2px solid var(--footer-text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+    margin-left: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.mein-button-sec:hover {
+    background-color: var(--footer-text);
+    color: var(--accent-color-prim);
+}
+
+/* Feature Sektion (Platzfüller) */
+.features-section {
+    padding: 3rem 1rem;
+    background-color: var(--background); /* oder var(--accent-color-sec) für Kontrast */
+    border-bottom: 1px solid #eee;
+}
+
+.features-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-box {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    padding: 1.5rem;
+    background: #fff; /* Falls background variable anders ist */
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--accent-color-prim);
+    margin-bottom: 1rem;
+}
+
+.feature-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.feature-text {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+
+@media (max-width: 768px) {
+    .button-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .mein-button-sec {
+        margin-left: 0;
+    }
+    .container-flex{
+        padding-top: 60px;
+    }
+    .container-flex p{
+        padding-inline: 2rem;
+    }
+}
+
+
+
+
